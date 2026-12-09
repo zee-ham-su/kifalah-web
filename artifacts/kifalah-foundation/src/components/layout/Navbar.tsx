@@ -8,6 +8,7 @@ const navItems = [
   { label: 'About', path: '/about' },
   { label: 'Programmes', path: '/programmes' },
   { label: 'Impact', path: '/impact' },
+  { label: 'Gallery', path: '/gallery' },
   { label: 'News', path: '/news' },
   { label: 'Contact', path: '/contact' },
 ];
@@ -43,7 +44,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-8">
             {navItems.map((item) => (
               <Link 
                 key={item.path} 
@@ -83,7 +84,7 @@ export function Navbar() {
 
       {/* Mobile Nav */}
       <div className={`lg:hidden border-t border-gray-100 bg-white transition-all duration-300 overflow-hidden ${
-        isOpen ? 'max-h-[400px] opacity-100' : 'max-h-0 opacity-0'
+        isOpen ? 'max-h-[calc(100vh-5rem)] overflow-y-auto opacity-100' : 'max-h-0 opacity-0'
       }`}>
         <nav className="container mx-auto px-4 py-4 flex flex-col gap-4">
           {navItems.map((item) => (

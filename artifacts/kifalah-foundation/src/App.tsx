@@ -14,6 +14,7 @@ const ProgrammeDetail = lazy(() => import('@/pages/ProgrammeDetail').then((m) =>
 const Impact = lazy(() => import('@/pages/Impact').then((m) => ({ default: m.Impact })));
 const GetInvolved = lazy(() => import('@/pages/GetInvolved').then((m) => ({ default: m.GetInvolved })));
 const News = lazy(() => import('@/pages/News').then((m) => ({ default: m.News })));
+const Gallery = lazy(() => import('@/pages/Gallery').then((m) => ({ default: m.Gallery })));
 const NewsArticle = lazy(() => import('@/pages/NewsArticle').then((m) => ({ default: m.NewsArticle })));
 const Transparency = lazy(() => import('@/pages/Transparency').then((m) => ({ default: m.Transparency })));
 const Contact = lazy(() => import('@/pages/Contact').then((m) => ({ default: m.Contact })));
@@ -50,6 +51,7 @@ function App() {
                 <Route path="/programmes/:slug" component={ProgrammeDetail} />
                 <Route path="/impact" component={Impact} />
                 <Route path="/get-involved" component={GetInvolved} />
+                <Route path="/gallery" component={Gallery} />
                 <Route path="/news" component={News} />
                 <Route path="/news/:slug" component={NewsArticle} />
                 <Route path="/transparency" component={Transparency} />

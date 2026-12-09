@@ -81,6 +81,7 @@ export function Footer() {
               <li><Link href="/about" className="text-emerald-100/80 hover:text-amber-400 transition-colors">About Us</Link></li>
               <li><Link href="/programmes" className="text-emerald-100/80 hover:text-amber-400 transition-colors">Our Programmes</Link></li>
               <li><Link href="/impact" className="text-emerald-100/80 hover:text-amber-400 transition-colors">Our Impact</Link></li>
+              <li><Link href="/gallery" className="text-emerald-100/80 hover:text-amber-400 transition-colors">Photo Gallery</Link></li>
               <li><Link href="/news" className="text-emerald-100/80 hover:text-amber-400 transition-colors">News & Stories</Link></li>
               <li><Link href="/transparency" className="text-emerald-100/80 hover:text-amber-400 transition-colors">Transparency & Reports</Link></li>
             </ul>
