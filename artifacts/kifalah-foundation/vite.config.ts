@@ -2,6 +2,8 @@ import path from 'path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, loadEnv } from 'vite';
+import { createCms } from 'v0-cms';
+import cmsConfig from './v0-cms.config';
 
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
 
@@ -36,6 +38,30 @@ export default defineConfig(async ({ mode }) => {
   },
   base: basePath,
   plugins: [
+    {
+      name: 'gallery-content',
+      resolveId(id) {
+        if (id === 'virtual:gallery-descriptions') return '\0virtual:gallery-descriptions';
+      },
+      async load(id) {
+        if (id !== '\0virtual:gallery-descriptions') return;
+        const dir = path.resolve(import.meta.dirname, '.v0-cms');
+        const cms = createCms({ config: cmsConfig, dir });
+        const entries = await cms.getEntries('gallery');
+        const descriptions = Object.fromEntries(entries.flatMap((entry) => entry.data.photos.map((photo) => [photo.filename, photo.description])));
+        return `export default ${JSON.stringify(descriptions)}`;
+      },
+      configureServer(server) {
+        const contentDir = path.resolve(import.meta.dirname, '.v0-cms');
+        server.watcher.add(contentDir);
+        server.watcher.on('change', (file) => {
+          if (!file.startsWith(`${contentDir}${path.sep}`)) return;
+          const module = server.moduleGraph.getModuleById('\0virtual:gallery-descriptions');
+          if (module) server.moduleGraph.invalidateModule(module);
+          server.ws.send({ type: 'full-reload' });
+        });
+      },
+    },
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),

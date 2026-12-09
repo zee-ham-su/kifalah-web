@@ -72,11 +72,12 @@
     "vaul": "^1.1.2",
     "vite": "catalog:",
     "wouter": "^3.3.5",
-    "zod": "catalog:"
+    "zod": "^4.6.7"
   },
   "dependencies": {
     "@clerk/react": "^6.12.8",
     "@clerk/themes": "^2.4.57",
-    "@supabase/supabase-js": "^2.120.0"
+    "@supabase/supabase-js": "^2.120.0",
+    "v0-cms": "^0.1.2"
   }
 }
