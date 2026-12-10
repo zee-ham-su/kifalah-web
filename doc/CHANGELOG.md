@@ -44,3 +44,9 @@ Implements section 10 of "Simple Website PRD (No Online Payments)".
 
 ## Not verified
 - Live Clerk sign-in, real email sending (Resend), and the deployed Replit environment were not available when this was built. The admin allowlist logic is tested with Clerk stubbed.
+
+## 2026-12-10 — Vercel deploy
+- `vercel.json`: builds only the website (root build also built `mockup-sandbox`, which needs `PORT`, and failed).
+- API runs as a Vercel serverless function: `api/index.mjs` is the Express app bundled by `pnpm --filter @workspace/api-server run build:vercel` (committed on purpose; rebuilt on every Vercel build). `/api/*` is rewritten to it.
+- Vercel env vars needed: `DATABASE_URL` (use a pooled/serverless URL, e.g. Neon), `CLERK_SECRET_KEY`, `CLERK_PUBLISHABLE_KEY`, `VITE_CLERK_PUBLISHABLE_KEY` (build-time), `ADMIN_EMAILS`; optional `RESEND_API_KEY`, `EMAIL_FROM`, `NOTIFY_EMAIL`.
+- Known: form rate limit is per function instance (in-memory), so it is a soft limit on Vercel.
